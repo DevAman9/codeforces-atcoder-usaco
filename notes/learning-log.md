@@ -16,8 +16,14 @@ Next session: try an unseen prefix-sum or sorting problem cold without syntax hi
 
 First cold Codeforces session (~2 hours active, 12:09–14:13). Solved a 900 and a 1000 without any external help or syntax lookups, then hit a wall on an 1100.
 
-- Codeforces 580A (Kefa and First Steps, 900) — unseen, solved cold in ~22 min. Passed 4/4 local tests with ASan/UBSan (O(n) time, O(1) space). First test run failed only because I'd left a debug `cout` inside the loop. Official judge submission not yet recorded.
-- Codeforces 339B (Xenia and Ringroad, 1000) — unseen, worked out the circular wrap-around maths completely solo (~55 min, O(m) time, O(1) space). Passed 3/3 local tests, then a 60k-task stress test caught `int` overflow on `time` (`2147399999 + 99999`). Changed `time` to `long long` and passed the stress test cleanly. Official judge submission not yet recorded.
+- Codeforces 580A (Kefa and First Steps, 900) — unseen, solved cold in ~22 min. Passed 4/4 local tests with ASan/UBSan (O(n) time, O(1) space). First test run failed only because I'd left a debug `cout` inside the loop. Confirmed official AC on Codeforces.
+- Codeforces 339B (Xenia and Ringroad, 1000) — unseen, worked out the circular wrap-around maths completely solo (~55 min, O(m) time, O(1) space). Passed 3/3 local tests, then a 60k-task stress test caught `int` overflow on `time` (`2147399999 + 99999`). Changed `time` to `long long`, passed the stress test cleanly, and confirmed official AC on Codeforces.
 - Codeforces 1914C (Quests, 1100) — unfinished cold attempt (~30 min). Got the multi-testcase and `vector<pair<int, int>>` input set up cleanly without looking up syntax, then got stuck trying to simulate moves step by step with a `done` array. Felt like I'm fine with maths/logical scan problems, but weak at greedy — need to actually study greedy framing before retrying this one.
 
-Next session: learn basic greedy framing (USACO Bronze Introduction to Greedy Algorithms), upsolve CF 1914C, and try a fresh unseen greedy CF 1000–1100 cold. Also submit 580A and 339B on Codeforces if not submitted yet.
+## 2026-12-02
+
+Pre-work cold session (~44 min, 10:05–10:49).
+
+- Codeforces 1917B (Erase First or Second Letter, 1100) — unseen, unfinished cold H0 attempt (not submitted). Wrote multi-testcase string code from scratch with no lookups; matched the first 3/5 sample cases (`5`, `1`, `9`) but got `28` vs `50` and `57` vs `210` on the larger cases. Used a local 2-step lookahead (`a[i+1]`, `a[i+2]`), which missed strings formed by keeping an earlier character and repeatedly deleting the second character (e.g. `ade`, `ae`, `a` from `abcde`). Also noticed a bounds-check order bug: `i < n - 2` was placed *after* reading `a[i + 2]` in the `if` condition.
+
+Next session (after work): finish deriving the duplicate rule and upsolve CF 1917B from blank, then tackle CF 1914C (greedy framing) + a fresh unseen CF 1100.
