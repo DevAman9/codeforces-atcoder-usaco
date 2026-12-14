@@ -22,8 +22,11 @@ First cold Codeforces session (~2 hours active, 12:09–14:13). Solved a 900 and
 
 ## 2026-12-02
 
-Pre-work cold session (~44 min, 10:05–10:49).
+Pre-work cold session (~44 min, 10:05–10:49), followed by upsolving later the same day.
 
-- Codeforces 1917B (Erase First or Second Letter, 1100) — unseen, unfinished cold H0 attempt (not submitted). Wrote multi-testcase string code from scratch with no lookups; matched the first 3/5 sample cases (`5`, `1`, `9`) but got `28` vs `50` and `57` vs `210` on the larger cases. Used a local 2-step lookahead (`a[i+1]`, `a[i+2]`), which missed strings formed by keeping an earlier character and repeatedly deleting the second character (e.g. `ade`, `ae`, `a` from `abcde`). Also noticed a bounds-check order bug: `i < n - 2` was placed *after* reading `a[i + 2]` in the `if` condition.
+- Codeforces 1917B (Erase First or Second Letter, 1100) — unseen, unfinished cold H0 attempt (~44 min) using local 2-step lookahead, which missed repeated 2nd-letter deletions (`28` vs `50`, `57` vs `210`). Later upsolved after learning the first-occurrence `n - i` / `distinct` invariant and `s[i] - 'a'` indexing; officially accepted on Codeforces.
+- Codeforces 1914C (Quests, 1100) — second attempt after getting the prefix-unlock greedy idea, still unfinished (off-by-one loop bound `min(k, n) - 1`, mutating `k`, inner loop scanning locked quests, `int` accumulator).
 
-Next session (after work): finish deriving the duplicate rule and upsolve CF 1917B from blank, then tackle CF 1914C (greedy framing) + a fresh unseen CF 1100.
+## 2026-12-14
+
+- Codeforces 3A (Shortest path of the king, 1000) — solved independently and officially accepted on Codeforces. Wrote the move-by-move greedy path myself (`L`/`R`/`U`/`D` and diagonals from ASCII coordinate diffs). Local straight-line tests (`d1 -> a1`, `a1 -> a4`) caught `&&` instead of `||` in the main `while` condition; fixed that one operator and passed all 4 sample/edge tests plus 11 mixed-direction optimality checks before submitting.

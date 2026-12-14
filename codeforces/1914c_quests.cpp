@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <vector>
+#include <algorithm>
 using namespace std;
 
 int main() {
@@ -18,23 +19,40 @@ int main() {
 
     while (t--) {
         int n, k;
-        long long max = 0;
-        long long cmax = 0;
         cin >> n >> k;
-        vector<bool> done(n, false);
-        vector<pair<int, int>> values(n, {0, 0});
+        long long max = 0;
+        int prev_max= 0;
+        vector<int> first(n, 0);
+        vector<int> second(n, 0);
+
 
         for (int i = 0; i < n; i++) {
-            cin >> values[i].first;
+            cin >> first[i];
         }
         for (int i = 0; i < n; i++) {
-            cin >> values[i].second;
+            cin >> second[i];
         }
 
-        int q = 0;
-        while (q <= k) {
+        for (int i= 0; i < min(k, n)-1; i++) {
+            long long current = 0;
+            prev_max += first[i];
+            k = k - i;
+            int bestB = 0;
+            for (int x = 0; x<n ; x++) {
+                if (second[x] > bestB) {
+                    bestB = second[x];
+                }
+            }
+            current = prev_max + (k * bestB);
+            if (current > max) {
+                max = current;
+            }
 
         }
+
+
+
+        cout << max << '\n';
 
 
     }

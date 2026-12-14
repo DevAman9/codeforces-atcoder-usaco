@@ -3,7 +3,8 @@
 
 #include <iostream>
 #include <string>
-
+#include <map>
+#include <vector>
 using namespace std;
 
 
@@ -15,33 +16,33 @@ int main() {
     cin >> t;
 
     while (t--) {
-        int total = 0;
         int n;
         cin >> n;
-        string a;
-        cin >> a;
-        // abcde
-        // bcde , acde, cde
-        // cde, bde, de
-        // de , ce, e
+        string s;
+        cin >> s;
+        long long count = 0;
+        int distinct = 0;
+        vector<char> seen(26, false);
+        // a b c d e
+        // 4; 5-4= 1
 
+        // a b c d e ; i = 5
+        //
 
-
-
-        for (int i = 0; i < n-1; i++) {
-            if (a[i] == a[i+1]) {
-                total += 1;
+        for (int i = 0; i < n; i++) {
+            int idx = s[i] - 'a';
+            if (!seen[idx]) {
+                seen[idx] = true;
+                count += n-i;
             }
-            else if (a[i] != a[i+1] && a[i] != a[i+2] && i < n-2) {
-                total += 3;
-            }
-            else {
-                total += 2;
-            }
+
+
         }
-        total +=1 ;
 
-        cout << total << '\n';
+
+
+        cout << count << '\n';
     }
+
     return 0;
 }
