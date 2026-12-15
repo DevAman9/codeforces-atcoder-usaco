@@ -18,4 +18,6 @@ usaco/*
 !usaco/*.cpp
 practice/*
 !practice/*.cpp
+leetcode/*
+!leetcode/*.cpp
 
