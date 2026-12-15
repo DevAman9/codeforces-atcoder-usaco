@@ -30,3 +30,7 @@ Pre-work cold session (~44 min, 10:05–10:49), followed by upsolving later the 
 ## 2026-12-14
 
 - Codeforces 3A (Shortest path of the king, 1000) — solved independently and officially accepted on Codeforces. Wrote the move-by-move greedy path myself (`L`/`R`/`U`/`D` and diagonals from ASCII coordinate diffs). Local straight-line tests (`d1 -> a1`, `a1 -> a4`) caught `&&` instead of `||` in the main `while` condition; fixed that one operator and passed all 4 sample/edge tests plus 11 mixed-direction optimality checks before submitting.
+
+## 2026-12-15
+
+- Bulbs (Udemy / Coding Minutes greedy exercise) — solved on my own first with an O(n^2) simulation (fixed an `a[j] == 0` vs `a[j] = 0` typo to pass Udemy's tests). After a parity nudge about $n \le 10^5$ timing out on a real judge, rewrote it in O(n) time / O(1) space by checking `min % 2` against `a[i]` instead of flipping the remaining array. Passed Udemy and local tests.

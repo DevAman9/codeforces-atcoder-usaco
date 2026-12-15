@@ -16,4 +16,6 @@ codeforces/*
 !codeforces/*.cpp
 usaco/*
 !usaco/*.cpp
+practice/*
+!practice/*.cpp
 
